@@ -1,0 +1,64 @@
+- Teoria:
+Adapter é utilizado para converter uma interface de uma classe em outra interface, esperada
+pelos clientes.
+
+Permite que classes compatíveis interajam entre si.
+
+//============================================================================================
+
+Usado quando por exemplo:
+>Uma classe existente possui uma interface que não corresponde a uma certa interface necessária;
+>Quer-se criar classe reutilizável que coopere com classes não-relacionadas, não previstas, ou
+seja, classes que não necessariamente tenham interfaces compatíveis;
+
+>Usado muito em códigos legados;
+
+>2 implementações (depende da linguagem)
+
+>Forma de herança múltipla e forma de implementações múltiplas (algumas linguagens que não
+tem o conceito de herança múltipla não funcionam bem com essa primeira forma)
+
+>Gof usa C++ (possui herança múltipla)
+//============================================================================================
+
+Se o caso em java que estiver trabalhando com implementações de interfaces então há como usar
+esse padrão;
+
+Interfaces podem possuir corpo;
+
+
+Ex: Client possui um objeto da classe Target(possui método Request()) mas não tem associação
+com classe Adaptee(possui método SpecificRequest()) (Não quero ou não posso mexer no Adaptee)
+
+>>Com isso o Adaptee é a classe que o cliente deve poder chamar o método SpecificRequest()
+
+>>Como realizar isso ?
+
+(Herança múltipla)
+Crio uma classe que herde tanto de Target quanto de Adaptee e ai
+nessa classe o método Request() é sobrescrito para ser equivalente ao SpecificRequest();
+
+Ex:
+Adapter{ //O método pode ser sobrescrito quando extende-se a classe
+    public int request( ){
+        super.specificRequest();
+    }
+}
+//=============================================================================================
+
+(Utilizando atributos de referência)
+Nesse caso ainda tenho o Adaptee e tenho a interface requerida pelo cliente.
+
+Crio uma classe do adapter implementado a classe requerida contendo uma referencia ao adaptee;
+
+E ai eu implemento os comportamentos  do objeto Adaptee dentro de quando se chama o comportamento padrão
+do da interface requerida.
+
+Em cada implementação das interfaces requeridas pelo cliente eu crio uma referência para a
+classe do Adaptee e com isso consigo chamar a implementação requerida.
+
+Ligo assim duas classes a partir de uma sempre.
+
+Ex: Exemplo do Marco
+
+Várias interfaces
